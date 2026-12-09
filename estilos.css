@@ -1,0 +1,342 @@
+/* ============================================================
+   THE SIXTH DOOR. The Cube — styles
+   Paleta tomada de la portada: azul marino profundo + dorado + resplandor ámbar
+   Pensado primero para celular
+   ============================================================ */
+
+@font-face{font-family:'Cinzel';src:url(cinzel-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Cinzel';src:url(cinzel-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Montserrat';src:url(montserrat-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Montserrat';src:url(montserrat-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Montserrat';src:url(montserrat-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Montserrat';src:url(montserrat-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Crimson Text';src:url(crimson-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Crimson Text';src:url(crimson-400i.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Crimson Text';src:url(crimson-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+
+:root{
+  --bg0:#050913;
+  --edge:#101a24;
+  --oro1:#f7e6a8;
+  --oro2:#e3b455;
+  --oro3:#a8741f;
+  --oro-texto:#f0d48a;
+  --texto:#e8edf6;
+  --suave:#aab5c9;
+  --linea:rgba(227,180,85,.30);
+  --panel:rgba(6,11,24,.80);
+  --dim:0;
+  --serif:'Crimson Text',Georgia,'Times New Roman',serif;
+  --display:'Cinzel','Cardo',Georgia,serif;
+  --sans:'Montserrat','Helvetica Neue',Arial,sans-serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--bg0);color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:transparent;color:var(--texto);
+  font-family:var(--serif);font-size:1.125rem;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--oro2);outline-offset:3px}
+
+/* ---------- Fondo fijo: el Cubo ---------- */
+.bg,.dim{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.bg{
+  background:var(--bg0) url(cubo.jpg) center top no-repeat;
+  /* ancho: lo que haga falta para cubrir, pero sin pasar del 86% del alto, así el pedestal queda arriba */
+  background-size:max(100%,calc(100vh * .5782)) auto;
+  background-size:max(100%,calc(100svh * .5782)) auto;
+}
+.bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(5,9,19,.52) 0,rgba(5,9,19,.18) 12%,rgba(5,9,19,0) 26%,rgba(5,9,19,.30) 50%,rgba(5,9,19,.88) 70%,#050913 84%);
+}
+.dim{background:var(--bg0);opacity:var(--dim)}
+
+/* En pantallas anchas la imagen vertical se muestra a toda altura y se funde con el fondo */
+@media (min-aspect-ratio:11/10){
+  .bg{
+    background-size:auto 94%;background-position:center top;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 76%,transparent 100%);
+            mask-image:linear-gradient(90deg,transparent 0,#000 24%,#000 76%,transparent 100%);
+  }
+  .bg::after{
+    background:linear-gradient(180deg,rgba(5,9,19,.5) 0,rgba(5,9,19,.16) 12%,rgba(5,9,19,0) 24%,rgba(5,9,19,.22) 52%,rgba(5,9,19,.82) 72%,#050913 93%);
+  }
+}
+
+
+/* Tablet vertical: el Cubo no se agranda de más y los costados se funden */
+@media (min-width:700px) and (max-aspect-ratio:11/10){
+  .bg{
+    background-size:auto 88%;background-position:center top;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
+            mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);
+  }
+}
+
+/* ============================================================
+   INTRO: la puerta que se abre
+   ============================================================ */
+#intro{
+  position:fixed;inset:0;z-index:1000;background:var(--edge);overflow:hidden;
+  display:flex;justify-content:center;align-items:center;cursor:pointer;
+  touch-action:none;overscroll-behavior:none;
+  animation:intro-salida .6s ease 7s forwards;           /* red de seguridad si el script no corre */
+}
+#intro[hidden]{display:none!important}
+#intro .frame{
+  position:relative;flex:none;
+  height:100vh;height:100dvh;aspect-ratio:1122/1402;
+  transform-origin:50.04% 45.04%;
+  perspective:1300px;perspective-origin:50% 45%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
+          mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
+  opacity:0;
+}
+#intro .behind{
+  position:absolute;left:36.54%;top:22.04%;width:27.0%;height:46.0%;overflow:hidden;background:#04070e;
+}
+#intro .behind img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+#intro .behind::after{
+  content:"";position:absolute;inset:0;box-shadow:inset 0 0 26px 7px rgba(2,5,12,.78);
+}
+#intro .leaf{
+  position:absolute;left:36.185%;top:21.826%;width:27.807%;height:46.505%;
+  transform-origin:0 50%;backface-visibility:hidden;
+}
+#intro .leaf img{width:100%;height:100%}
+#intro .leaf::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(90deg,#02050b,#0a1426);opacity:0;
+}
+#intro .walls{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#intro .titulo-intro{
+  position:absolute;left:0;right:0;top:79.6%;text-align:center;text-transform:uppercase;
+  font-family:var(--sans);color:var(--texto);pointer-events:none;
+  font-size:calc(100vh * .0205);font-size:calc(100dvh * .0205);
+}
+#intro .titulo-intro .t1{display:block;font-weight:400;letter-spacing:.5em;padding-left:.5em}
+#intro .titulo-intro .t2{display:block;font-weight:400;font-size:.56em;letter-spacing:.42em;padding-left:.42em;margin-top:1.9em;opacity:.8}
+#intro .titulo-intro .t3{display:block;width:2.4em;height:1px;background:var(--texto);opacity:.7;margin:1.9em auto 0}
+
+/* línea de tiempo (≈3,3 s): quieto → puerta se abre → cámara entra → se desvanece */
+#intro.play{animation:intro-salida .7s ease 2.65s forwards}
+#intro.play .frame{animation:frame-in .8s ease both,push 1.25s cubic-bezier(.55,0,.9,.45) 1.7s forwards}
+#intro.play .leaf{animation:swing 1.5s cubic-bezier(.55,.05,.3,1) .65s forwards}
+#intro.play .leaf::after{animation:sombra 1.5s ease .65s forwards}
+#intro.play .titulo-intro{animation:fade-out .6s ease .45s forwards}
+#intro.play .behind::after{animation:vig .9s ease 1.9s forwards}
+#intro.saltar{animation:intro-salida .35s ease forwards}
+
+@keyframes frame-in{from{opacity:0}to{opacity:1}}
+@keyframes swing{from{transform:rotateY(0)}to{transform:rotateY(78deg)}}
+@keyframes sombra{from{opacity:0}to{opacity:.85}}
+@keyframes fade-out{to{opacity:0}}
+@keyframes vig{to{box-shadow:inset 0 0 0 0 rgba(2,5,12,0)}}
+@keyframes push{from{transform:scale(1)}to{transform:scale(2.9)}}
+@keyframes intro-salida{to{opacity:0;visibility:hidden}}
+
+/* ============================================================
+   Barra superior (solo pantallas grandes)
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;display:none;justify-content:center;gap:38px;padding:20px 24px 34px;
+  background:linear-gradient(180deg,rgba(5,9,19,.78),rgba(5,9,19,0));
+  transition:background .3s,padding .3s,border-color .3s;border-bottom:1px solid transparent;
+}
+.nav.fondo{
+  padding:14px 24px;background:rgba(5,9,19,.86);border-bottom-color:var(--linea);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.nav a{
+  font-family:var(--sans);font-weight:600;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;
+  text-decoration:none;color:var(--texto);opacity:.82;transition:color .25s,opacity .25s;
+}
+.nav a:hover{color:var(--oro1);opacity:1}
+.nav .nav-idioma{display:inline-flex;align-items:center;gap:9px;padding-left:38px;position:relative}
+.nav .nav-idioma::before{content:"";position:absolute;left:0;top:50%;width:1px;height:14px;transform:translateY(-50%);background:var(--linea)}
+.nav .nav-idioma .bandera{flex:none;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.nav .nav-idioma[data-pendiente]{cursor:default}
+@media (min-width:820px){.nav{display:flex}.seccion{scroll-margin-top:60px}}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+  text-align:center;padding:clamp(26px,5vh,48px) 22px calc(30px + env(safe-area-inset-bottom));
+}
+@media (min-width:820px){
+  .hero{padding-top:92px}
+}
+.autor-top{
+  margin:0;font-family:var(--sans);font-weight:700;text-transform:uppercase;
+  font-size:clamp(.78rem,3.5vw,1.05rem);letter-spacing:.17em;
+  text-shadow:0 0 3px rgba(0,0,0,.95),0 0 9px rgba(0,0,0,.9),0 0 20px rgba(0,0,0,.8),0 3px 30px rgba(0,0,0,.7);
+}
+.hero-bottom{display:flex;flex-direction:column;align-items:center;width:100%}
+.titulo{
+  margin:0;display:flex;flex-direction:column;align-items:center;font-family:var(--display);font-weight:700;line-height:.96;
+  background:linear-gradient(180deg,var(--oro1) 0%,var(--oro2) 44%,var(--oro3) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  filter:drop-shadow(0 0 4px rgba(0,0,0,.95)) drop-shadow(0 0 12px rgba(0,0,0,.8)) drop-shadow(0 4px 28px rgba(0,0,0,.7));
+}
+.titulo .la-sexta{font-size:clamp(1.7rem,8.8vw,3rem);letter-spacing:.07em;padding-left:.07em}
+.titulo .puerta{font-size:clamp(3rem,16vw,6rem);letter-spacing:.03em;padding-left:.03em}
+.subtitulo{
+  margin:.7rem 0 0;display:flex;align-items:center;gap:16px;font-family:var(--sans);font-weight:500;
+  font-size:clamp(1.05rem,4.6vw,1.5rem);letter-spacing:.04em;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.85),0 2px 24px rgba(0,0,0,.7);
+}
+.subtitulo::before,.subtitulo::after{
+  content:"";width:clamp(34px,11vw,72px);height:1px;background:linear-gradient(90deg,transparent,var(--oro2));
+}
+.subtitulo::after{background:linear-gradient(270deg,transparent,var(--oro2))}
+.lema{
+  margin:1.15rem auto 0;max-width:21em;font-style:italic;font-size:clamp(1rem,4.1vw,1.22rem);line-height:1.45;
+  color:#e3e9f4;text-shadow:0 0 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.9),0 2px 24px rgba(0,0,0,.8);
+}
+.acciones{margin-top:1.4rem;display:flex;flex-direction:column;align-items:center;gap:.7rem}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:50px;padding:.95em 2em;
+  font-family:var(--sans);font-weight:600;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
+  color:var(--oro1);border:1px solid var(--oro2);
+  background:linear-gradient(180deg,rgba(247,230,168,.16),rgba(168,116,31,.20));
+  box-shadow:0 0 0 0 rgba(227,180,85,0),0 8px 26px rgba(0,0,0,.4);
+  transition:background .3s,color .3s,box-shadow .3s,transform .3s;
+}
+.btn:hover,.btn:focus-visible{
+  background:linear-gradient(180deg,var(--oro1),var(--oro2));color:#1a1204;box-shadow:0 0 28px rgba(227,180,85,.4),0 8px 26px rgba(0,0,0,.4);
+}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:1.45em;height:1.45em;flex:none}
+
+.bajar{
+  display:inline-flex;flex-direction:column;align-items:center;gap:.35rem;text-decoration:none;
+  font-family:var(--sans);font-weight:600;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--suave);
+  padding:.4rem .8rem;
+}
+.bajar i{
+  width:9px;height:9px;border-right:1.5px solid var(--oro2);border-bottom:1.5px solid var(--oro2);transform:rotate(45deg);
+  animation:late 2.2s ease-in-out infinite;
+}
+@keyframes late{0%,100%{transform:translateY(0) rotate(45deg);opacity:.55}50%{transform:translateY(5px) rotate(45deg);opacity:1}}
+
+@media (min-aspect-ratio:11/10) and (min-width:820px){
+  .hero{justify-content:flex-end;padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+  .autor-top{margin-bottom:1.1rem}
+  .titulo{flex-direction:row;align-items:baseline;gap:.32em}
+  .titulo .la-sexta{font-size:clamp(1.8rem,3.2vw,2.8rem)}
+  .titulo .puerta{font-size:clamp(3rem,5.6vw,4.9rem)}
+}
+
+/* ============================================================
+   SECCIONES
+   ============================================================ */
+.seccion{max-width:780px;margin:0 auto;padding:clamp(60px,11vh,120px) 18px 0;scroll-margin-top:12px}
+.etiqueta{
+  display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 1.5rem;
+  font-family:var(--sans);font-weight:600;font-size:.74rem;letter-spacing:.34em;text-transform:uppercase;color:var(--oro-texto);
+}
+.etiqueta::before,.etiqueta::after{content:"";flex:1;max-width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--oro2))}
+.etiqueta::after{background:linear-gradient(270deg,transparent,var(--oro2))}
+
+.panel{
+  background:var(--panel);border:1px solid var(--linea);
+  -webkit-backdrop-filter:blur(9px) saturate(1.1);backdrop-filter:blur(9px) saturate(1.1);
+  padding:clamp(24px,5.5vw,48px);box-shadow:0 24px 70px rgba(0,0,0,.5);
+}
+.panel p{margin:0 0 1.15em;font-size:1.14rem;line-height:1.68;text-wrap:pretty}
+.panel p:last-child{margin-bottom:0}
+.panel .cita{
+  font-style:italic;color:var(--oro-texto);font-size:1.22rem;padding-left:1.1em;border-left:2px solid var(--oro2);margin:1.4em 0;
+}
+.panel .cierre{font-weight:600;font-size:1.28rem;line-height:1.5;color:#fff}
+
+/* Bio */
+.bio{display:grid;gap:26px}
+.bio .foto{position:relative;width:100%;max-width:290px;margin:0 auto}
+.bio .foto img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 18%;border:1px solid var(--linea)}
+.bio h3{
+  margin:0 0 1rem;font-family:var(--sans);font-weight:700;font-size:1rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;
+}
+.bio p{font-size:1.1rem}
+.bio .insta-mini{margin-top:1.3rem}
+@media (min-width:720px){
+  .bio{grid-template-columns:250px 1fr;gap:42px;align-items:center}
+  .bio .foto{margin:0;max-width:none}
+  .bio .foto img{aspect-ratio:4/5}
+  .bio p{font-size:1.18rem}
+}
+
+/* Instagram y Comprar */
+.centrado{text-align:center}
+.centrado p{margin-left:auto;margin-right:auto;max-width:30em}
+.handle{font-family:var(--sans);font-weight:600;letter-spacing:.04em;color:var(--oro-texto)}
+.panel .grande,.grande{font-family:var(--display);font-weight:600;font-size:clamp(1.5rem,6vw,2.1rem);letter-spacing:.06em;line-height:1.2;margin:0 0 .5rem;color:var(--oro1)}
+.nb{white-space:nowrap}
+.panel .menudo,.menudo{font-family:var(--sans);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--suave)}
+.panel .cubo-sub,.cubo-sub{font-family:var(--sans);font-weight:500;font-size:.62em;letter-spacing:.05em;color:#fff;white-space:nowrap}
+
+/* Futuros enlaces de venta (se llenan en comprar.html) */
+.venta{list-style:none;margin:1.6rem 0 0;padding:0;display:flex;flex-direction:column;gap:12px;align-items:center}
+
+.pie{
+  padding:70px 20px calc(44px + env(safe-area-inset-bottom));text-align:center;
+  font-family:var(--sans);font-weight:500;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--suave);
+}
+.pie span{display:block;margin-top:.5rem;opacity:.75}
+
+/* Enlace a THE SIXTH DOOR en el pie (solo celular) */
+.pie-idioma{
+  display:flex;width:fit-content;align-items:center;justify-content:center;gap:10px;min-height:44px;margin:0 auto 1.8rem;padding:.55rem 1.3rem;
+  font-family:var(--sans);font-weight:600;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;
+  color:var(--texto);border:1px solid var(--linea);background:rgba(6,11,24,.55);cursor:default;
+}
+.pie-idioma .bandera{flex:none;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+@media (min-width:820px){.pie-idioma{display:none}}
+
+/* ============================================================
+   Página "Comprar" (próximamente)
+   ============================================================ */
+.pagina-simple{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:40px 18px}
+.pagina-simple .panel{max-width:620px;margin:0 auto;text-align:center}
+.pagina-simple .volver{margin-top:1.8rem}
+
+/* ============================================================
+   Aparición suave
+   ============================================================ */
+.js .rv{
+  opacity:0;transform:translateY(18px);
+  transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s);
+  animation:rv-seguro .01s 8s forwards;                  /* si el script falla, igual se ve todo */
+}
+.js .rv.in,.js body.listo .hero .rv{opacity:1;transform:none}
+@keyframes rv-seguro{to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{transition:none;opacity:1;transform:none}
+  .bajar i{animation:none}
+  #intro{display:none!important}
+}
+
+
+/* ---------- Menú: una opción más que en español, se ajusta en pantallas medianas ---------- */
+.nav a{white-space:nowrap}
+@media (min-width:820px) and (max-width:1099px){
+  .nav{gap:20px;padding-left:12px;padding-right:12px}
+  .nav a{letter-spacing:.14em;font-size:.66rem}
+  .nav .nav-idioma{padding-left:22px}
+}
+
+/* ---------- Próximos libros (Coming Soon) ---------- */
+.proximos{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:640px){.proximos{grid-template-columns:1fr 1fr;gap:18px}}
+.panel .libro-prox{margin:0;padding:22px 14px;text-align:center;border:1px solid var(--linea);border-radius:10px;background:rgba(255,255,255,.025)}
+.libro-prox .serie{display:block;font-family:var(--sans);font-weight:600;font-size:.7rem;letter-spacing:.3em;padding-left:.3em;text-transform:uppercase;color:var(--oro-texto)}
+.libro-prox .nombre{display:block;margin-top:.5rem;font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,5vw,1.55rem);letter-spacing:.05em;line-height:1.2;color:var(--oro1)}
+.libro-prox .pronto{display:block;margin-top:.9rem;font-family:var(--sans);font-weight:500;font-size:.68rem;letter-spacing:.2em;padding-left:.2em;text-transform:uppercase;color:var(--suave)}
