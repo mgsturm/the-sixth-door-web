@@ -180,9 +180,23 @@ a{color:inherit}
 .hero-bottom{display:flex;flex-direction:column;align-items:center;width:100%}
 .titulo{
   margin:0;display:flex;flex-direction:column;align-items:center;font-family:var(--display);font-weight:700;line-height:.96;
-  background:linear-gradient(180deg,var(--oro1) 0%,var(--oro2) 44%,var(--oro3) 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
-  filter:drop-shadow(0 0 4px rgba(0,0,0,.95)) drop-shadow(0 0 12px rgba(0,0,0,.8)) drop-shadow(0 4px 28px rgba(0,0,0,.7));
+}
+/* Cada línea del título son 3 capas: el texto real (invisible, da el tamaño y se puede seleccionar),
+   la sombra negra difusa (::before) y el dorado (::after). Así la sombra y el degradado nunca se mezclan,
+   cosa que algunos navegadores de Android hacen mal cuando se combinan sobre el mismo elemento. */
+.titulo .la-sexta,.titulo .puerta{position:relative;display:block;color:transparent;white-space:nowrap}
+.titulo .la-sexta::before,.titulo .puerta::before,
+.titulo .la-sexta::after,.titulo .puerta::after{
+  content:attr(data-t);position:absolute;top:0;right:0;bottom:0;left:0;padding-left:inherit;pointer-events:none;
+}
+.titulo .la-sexta::before,.titulo .puerta::before{
+  color:transparent;text-shadow:0 0 4px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.8),0 4px 28px rgba(0,0,0,.7);
+}
+.titulo .la-sexta::after,.titulo .puerta::after{color:var(--oro2)}
+.titulo .la-sexta::after{background-image:linear-gradient(180deg,#f7e6a8 0%,#edcb7b 100%)}
+.titulo .puerta::after{background-image:linear-gradient(180deg,#efce80 0%,#e3b455 38%,#a8741f 100%)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .titulo .la-sexta::after,.titulo .puerta::after{-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 }
 .titulo .la-sexta{font-size:clamp(1.7rem,8.8vw,3rem);letter-spacing:.07em;padding-left:.07em}
 .titulo .puerta{font-size:clamp(3rem,16vw,6rem);letter-spacing:.03em;padding-left:.03em}
